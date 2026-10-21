@@ -32,6 +32,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install soundfile
 
+# Dependencies required by the mounted GGUF, RES4LYF, and stereoscopic nodes.
+# The production custom_nodes directory is persistent runtime data and is not
+# part of a normal source checkout, so install these explicitly.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install gguf PyWavelets opencv-python-headless matplotlib
+
 RUN --mount=type=bind,source=data/custom_nodes,target=/tmp/custom_nodes,readonly \
     --mount=type=cache,target=/root/.cache/pip \
     export CC=/usr/bin/gcc \

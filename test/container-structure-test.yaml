@@ -57,6 +57,9 @@ commandTests:
   - name: "soundfile is installed"
     command: "python"
     args: ["-c", "import soundfile; print(soundfile.__version__)"]
+  - name: "custom node runtime dependencies are installed"
+    command: "python"
+    args: ["-c", "import gguf, pywt, cv2, matplotlib; print(gguf.__name__, pywt.__name__, cv2.__version__, matplotlib.__version__)"]
   - name: "ComfyUI checkout is a Git repository"
     command: "git"
     args: ["-C", "/app/ComfyUI", "rev-parse", "--is-inside-work-tree"]

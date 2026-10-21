@@ -17,6 +17,7 @@ This repo provides a Docker setup for running ComfyUI with optional TLS.
 - ComfyUI Manager enabled (`--enable-manager`)
 - CUDA-enabled PyTorch runtime (PyTorch 2.9.1 + CUDA 13.0; NVIDIA GPU required for GPU acceleration)
 - SoundFile installed for audio-saving custom nodes
+- GGUF, PyWavelets, headless OpenCV, and Matplotlib installed for mounted GGUF, RES4LYF, and stereoscopic custom nodes
 - Optional HTTPS/TLS if `TLS_KEYFILE` and `TLS_CERTFILE` are provided
 - Data persistence via mounted volumes (`./data/*`, `./certs`)
 

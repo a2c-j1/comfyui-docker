@@ -17,6 +17,7 @@
 - ComfyUI Manager を有効化（`--enable-manager`）
 - CUDA 対応 PyTorch ランタイム（PyTorch 2.9.1 + CUDA 13.0。GPU 利用には NVIDIA GPU が必要）
 - 音声保存系 custom node 用に SoundFile をインストール
+- GGUF / RES4LYF / stereoscopic custom node 用に gguf / PyWavelets / headless OpenCV / Matplotlib をインストール
 - `TLS_KEYFILE` / `TLS_CERTFILE` があれば HTTPS/TLS を有効化
 - ボリュームマウントでデータ永続化（`./data/*`, `./certs`）
 
