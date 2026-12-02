@@ -19,9 +19,7 @@ RUN groupadd -g 1000 appuser \
 # Install ComfyUI
 WORKDIR /app
 USER appuser
-# Follow ComfyUI's upstream default branch rather than pinning a release tag.
-# Rebuild with --no-cache when a fresh upstream checkout is required.
-RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git
+RUN git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI.git
 USER root
 WORKDIR /app/ComfyUI
 RUN --mount=type=cache,target=/root/.cache/pip \
@@ -32,9 +30,11 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install soundfile
 
+# Use a pip version that handles Linux kernel releases in dependency markers.
 RUN --mount=type=bind,source=data/custom_nodes,target=/tmp/custom_nodes,readonly \
     --mount=type=cache,target=/root/.cache/pip \
-    export CC=/usr/bin/gcc \
+    python -m pip install --upgrade pip==26.3 \
+    && export CC=/usr/bin/gcc \
     && export CXX=/usr/bin/g++ \
     && find /tmp/custom_nodes -mindepth 2 -maxdepth 2 \
         \( -iname 'requirements*.txt' -o -iname 'requirement*.txt' \) \

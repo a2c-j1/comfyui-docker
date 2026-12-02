@@ -61,6 +61,10 @@ commandTests:
     command: "git"
     args: ["-C", "/app/ComfyUI", "rev-parse", "--is-inside-work-tree"]
     expectedOutput: ["true"]
+  - name: "ComfyUI is 0.47.0"
+    command: "python"
+    args: ["-c", "import runpy; print(runpy.run_path('/app/ComfyUI/comfyui_version.py')['__version__'])"]
+    expectedOutput: ["(?m)^0\\.47\\.0$"]
   - name: "PyTorch is 2.9.1 with CUDA 13.0"
     command: "python"
     args:

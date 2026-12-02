@@ -44,9 +44,8 @@ RUN groupadd -g 1000 appuser \
 
 WORKDIR /app
 USER appuser
-# Keep this runtime on ComfyUI's current upstream default branch, matching the
-# regular image.
-RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git
+# Use the same ComfyUI release as the regular image.
+RUN git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI.git
 USER root
 WORKDIR /app/ComfyUI
 RUN --mount=type=cache,target=/root/.cache/pip \
@@ -56,9 +55,11 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 # Keep feature parity with the regular dev image: every enabled custom node
 # has its Python requirements installed during the image build.
+# Use a pip version that handles Linux kernel releases in dependency markers.
 RUN --mount=type=bind,source=data/custom_nodes,target=/tmp/custom_nodes,readonly \
     --mount=type=cache,target=/root/.cache/pip \
-    export CC=/usr/bin/gcc \
+    python -m pip install --upgrade pip==26.3 \
+    && export CC=/usr/bin/gcc \
     && export CXX=/usr/bin/g++ \
     && find /tmp/custom_nodes -mindepth 2 -maxdepth 2 \
         \( -iname 'requirements*.txt' -o -iname 'requirement*.txt' \) \
