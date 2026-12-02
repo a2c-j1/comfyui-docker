@@ -30,9 +30,11 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install soundfile
 
+# Use a pip version that handles Linux kernel releases in dependency markers.
 RUN --mount=type=bind,source=data/custom_nodes,target=/tmp/custom_nodes,readonly \
     --mount=type=cache,target=/root/.cache/pip \
-    export CC=/usr/bin/gcc \
+    python -m pip install --upgrade pip==26.3 \
+    && export CC=/usr/bin/gcc \
     && export CXX=/usr/bin/g++ \
     && find /tmp/custom_nodes -mindepth 2 -maxdepth 2 \
         \( -iname 'requirements*.txt' -o -iname 'requirement*.txt' \) \
