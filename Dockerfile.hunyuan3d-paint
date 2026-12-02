@@ -44,9 +44,8 @@ RUN groupadd -g 1000 appuser \
 
 WORKDIR /app
 USER appuser
-# Keep this runtime on ComfyUI's current upstream default branch, matching the
-# regular image.
-RUN git clone --depth 1 https://github.com/comfyanonymous/ComfyUI.git
+# Use the same ComfyUI release as the regular image.
+RUN git clone --depth 1 --branch v0.47.0 https://github.com/Comfy-Org/ComfyUI.git
 USER root
 WORKDIR /app/ComfyUI
 RUN --mount=type=cache,target=/root/.cache/pip \

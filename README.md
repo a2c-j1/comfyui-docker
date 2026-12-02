@@ -13,7 +13,7 @@ This repo provides a Docker setup for running ComfyUI with optional TLS.
 
 ## Enabled Features (This Image)
 
-- ComfyUI from its current upstream default branch at image-build time
+- ComfyUI v0.47.0
 - ComfyUI Manager enabled (`--enable-manager`)
 - CUDA-enabled PyTorch runtime (PyTorch 2.9.1 + CUDA 13.0; NVIDIA GPU required for GPU acceleration)
 - SoundFile installed for audio-saving custom nodes
@@ -158,7 +158,7 @@ Inputs go in `./data/input`, and outputs are saved to `./data/output`.
 ## Notes
 
 - If you want HTTPS, generate certs into `./certs` before starting.
-- The Dockerfile checks out ComfyUI's upstream default branch when the image is built. To force a fresh checkout instead of reusing Docker's cache, run `docker compose build --pull --no-cache` before starting the service.
+- The Dockerfile pins ComfyUI to the upstream `v0.47.0` release tag. Update the tag and rebuild the image to change the ComfyUI version.
 - The base image uses PyTorch 2.9.1 with CUDA 13.0 (cudnn9 runtime).
 - Verified only on Ubuntu Desktop 24.04 with an RTX 5070.
 - WSL2 has not been tested.
